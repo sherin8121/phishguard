@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhishGuard | URL Risk Checker</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand"><span class="shield">◆</span> PhishGuard</div>
+    <span class="tag">URL SECURITY CHECKER</span>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div class="eyebrow">THINK BEFORE YOU CLICK</div>
+      <h1>Check a link.<br><span>Stay one step safer.</span></h1>
+      <p>Analyze common warning signs in a website URL before you visit it.</p>
+    </section>
+
+    <section class="scanner card">
+      <form method="POST">
+        <label for="url">Website URL</label>
+        <div class="input-row">
+          <input id="url" name="url" type="text" placeholder="example.com or https://example.com"
+                 value="{{ entered_url }}" required>
+          <button type="submit">Analyze URL</button>
+        </div>
+        <small>We analyze the URL text only. We do not open or visit the submitted website.</small>
+      </form>
+    </section>
+
+    {% if result %}
+      {% if result.valid %}
+      <section class="result card">
+        <div class="result-head">
+          <div>
+            <div class="eyebrow">ANALYSIS RESULT</div>
+            <h2>{{ result.risk }}</h2>
+            <p>{{ result.message }}</p>
+          </div>
+          <div class="score"><strong>{{ result.score }}</strong><span>/ 100</span></div>
+        </div>
+        <div class="meter"><div style="width: {{ result.score }}%"></div></div>
+        <h3>What we noticed</h3>
+        <ul>
+          {% for reason in result.reasons %}<li>{{ reason }}</li>{% endfor %}
+        </ul>
+      </section>
+      {% else %}
+      <section class="result card error"><strong>Could not analyze URL</strong><p>{{ result.error }}</p></section>
+      {% endif %}
+    {% endif %}
+
+    <section class="card history">
+      <div class="section-head"><div><div class="eyebrow">YOUR ACTIVITY</div><h2>Recent scans</h2></div></div>
+      {% if history %}
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>URL</th><th>Risk</th><th>Score</th><th>Time</th></tr></thead>
+          <tbody>
+          {% for item in history %}
+            <tr><td class="url-cell">{{ item.url }}</td><td>{{ item.risk }}</td><td>{{ item.score }}/100</td><td>{{ item.scanned_at }}</td></tr>
+          {% endfor %}
+          </tbody>
+        </table>
+      </div>
+      {% else %}
+        <p class="empty">Your URL scan history will appear here.</p>
+      {% endif %}
+    </section>
+
+    <section class="notice">
+      <strong>Important:</strong> PhishGuard is an educational prototype. A low score does not prove a website is safe.
+      Never share passwords, OTPs, banking details, or personal information with an untrusted website.
+    </section>
+  </main>
+  <footer>PhishGuard · Student cybersecurity project</footer>
+</body>
+</html>
