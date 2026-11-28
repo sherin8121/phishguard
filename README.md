@@ -44,4 +44,10 @@ This is an educational URL-pattern checker, not a commercial anti-phishing servi
 - Add automated tests and deployment
 
 ## Author
-Add your name and GitHub profile here.
+## Author
+
+SHAIK SHERIN BANU
+
+GitHub: https://github.com/sherin8121
+
+
